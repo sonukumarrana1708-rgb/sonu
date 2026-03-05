@@ -1,0 +1,205 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Priya</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:red;
+text-align:center;
+overflow:hidden;
+}
+
+video{
+position:fixed;
+right:0;
+bottom:0;
+min-width:100%;
+min-height:100%;
+z-index:-1;
+}
+
+.container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+button{
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ff0066;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.hidden{
+display:none;
+}
+
+h1{
+font-size:50px;
+text-shadow:0 0 20px white;
+}
+
+.cake{
+font-size:120px;
+cursor:pointer;
+transition:.3s;
+}
+
+.cake:active{
+transform:scale(.9);
+}
+
+.shayari{
+font-size:22px;
+margin-top:20px;
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:25px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop>
+<source src="https://cdn.coverr.co/videos/coverr-birthday-cake-1595/1080p.mp4" type="video/mp4">
+</video>
+
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+<div id="start">
+
+<h2>🎁 Click to Open Birthday Surprise</h2>
+<button onclick="start()">Open Gift</button>
+
+</div>
+
+<div id="main" class="hidden">
+
+<h1>🎉 Happy Birthday Priya 🎉</h1>
+
+<div class="cake" onclick="cutCake()">🎂</div>
+
+<p class="shayari">
+Tumhari muskaan sabse pyari hai ❤️ <br>
+Tumhari dosti sabse nyari hai 💫 <br>
+Janmdin par dua hai meri 🙏 <br>
+Khushiyon se bhari rahe zindagi tumhari hai 🎉
+</p>
+
+<p id="cakeText"></p>
+
+</div>
+
+</div>
+
+<script>
+
+function start(){
+
+document.getElementById("start").style.display="none";
+document.getElementById("main").classList.remove("hidden");
+
+document.getElementById("music").play();
+
+hearts();
+fireworks();
+
+}
+
+function cutCake(){
+
+document.getElementById("cakeText").innerHTML="🎉 Priya cut the cake! Happy Birthday! 🎂";
+
+}
+
+function hearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},6000);
+
+},300);
+
+}
+
+function fireworks(){
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.1)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+for(let i=0;i<5;i++){
+
+ctx.beginPath();
+ctx.arc(Math.random()*canvas.width,Math.random()*canvas.height,3,0,Math.PI*2);
+ctx.fillStyle="white";
+ctx.fill();
+
+}
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+}
+
+</script>
+
+</body>
+</html>
+```
+
